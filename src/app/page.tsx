@@ -24,8 +24,8 @@ export default async function DashboardPage() {
               Sofort erkennen, welche Führungen Marketing-Schub brauchen.
               Auslastung wird nur in groben Stufen angezeigt (20/40/60/80 %),
               damit sensible Buchungszahlen geschützt bleiben.
-            </p>
-          </div>
+          </p>
+        </div>
           <div className="rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 text-sm text-slate-500">
             Live-Daten aus Prisma/PostgreSQL · AI-gestützte Inhalte in Sekunden
           </div>
@@ -39,6 +39,6 @@ export default async function DashboardPage() {
       </section>
 
       <StatusLegend />
-    </main>
+      </main>
   );
 }

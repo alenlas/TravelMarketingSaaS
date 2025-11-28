@@ -1,4 +1,4 @@
-import { ChatRole, MarketingChannel, MarketingLanguage } from "@prisma/client";
+import type { ChatRole, MarketingChannel, MarketingLanguage } from "@/lib/marketing-types";
 
 export type SeedMarketingPackage = {
   channel: MarketingChannel;
@@ -12,7 +12,7 @@ export type SeedMarketingPackage = {
 
 export type SeedChatMessage = {
   role: ChatRole;
-  content: string;
+  message: string;
 };
 
 export type SeedBookingPoint = {
@@ -26,7 +26,6 @@ export type SeedTour = {
   shortDescription: string;
   longDescription: string;
   startTime: string;
-  meetingPoint?: string;
   capacity: number;
   bookedCount: number;
   personaKey: string;
@@ -44,14 +43,13 @@ export const sampleTours: SeedTour[] = [
     longDescription:
       "Diese morgendliche Premium-Tour verbindet die schönsten Aussichten Koblenz’ mit lebendigen Geschichten aus der UNESCO-Welterbe-Region Oberes Mittelrheintal. Nach einem Spaziergang durch die Altstadt nehmen wir die Seilbahn zur Festung Ehrenbreitstein und genießen Kaffee mit Blick auf das Deutsche Eck.",
     startTime: "2025-01-18T08:30:00+01:00",
-    meetingPoint: "Jesuitenplatz, vor der Tourist-Info",
     capacity: 28,
     bookedCount: 9,
     personaKey: "culture_adults",
     marketingPackages: [
       {
-        channel: MarketingChannel.SOCIAL_MEDIA,
-        language: MarketingLanguage.DE,
+        channel: "SOCIAL_MEDIA",
+        language: "DE",
         headline: "Goldener Morgen über Koblenz",
         teaser:
           "Sichere dir deinen Platz für die exklusivste Morgenrunde durch Altstadt & Festung.",
@@ -68,13 +66,13 @@ export const sampleTours: SeedTour[] = [
     ],
     chatMessages: [
       {
-        role: ChatRole.USER,
-        content:
+        role: "USER",
+        message:
           "Bitte betone den besonderen Blick auf das Deutsche Eck noch stärker.",
       },
       {
-        role: ChatRole.ASSISTANT,
-        content:
+        role: "ASSISTANT",
+        message:
           "Ich habe den Abschnitt zur Aussicht ergänzt und stärker emotionalisiert.",
       },
     ],
@@ -93,14 +91,13 @@ export const sampleTours: SeedTour[] = [
     longDescription:
       "Gemeinsam spazieren wir durch die Uferpromenade und probieren anschließend drei ausgewählte Mittelrhein-Weine in einer privaten Location. Unser Sommelier erzählt Insider-Stories zu Winzerfamilien, Food-Pairings und neuen Genuss-Trends aus der Region.",
     startTime: "2025-01-24T18:00:00+01:00",
-    meetingPoint: "Eingang Rhein-Mosel-Halle",
     capacity: 36,
     bookedCount: 22,
     personaKey: "wine_foodies",
     marketingPackages: [
       {
-        channel: MarketingChannel.NEWSLETTER,
-        language: MarketingLanguage.DE,
+        channel: "NEWSLETTER",
+        language: "DE",
         headline: "Ein Abend voller Mittelrhein-Aromen",
         teaser:
           "Exklusive Weinprobe mit Blick auf das Deutsche Eck – limitiert auf 36 Plätze.",
@@ -129,14 +126,13 @@ export const sampleTours: SeedTour[] = [
     longDescription:
       "Diese Tour richtet sich an Familien mit Kindern zwischen 6 und 12 Jahren. Gemeinsam entdecken wir Schloss Stolzenfels, lösen Rätsel rund um Ritter, Prinzessinnen und Rheinlegenden und basteln kleine Erinnerungen zum Mitnehmen.",
     startTime: "2025-01-26T11:00:00+01:00",
-    meetingPoint: "Busparkplatz Schloss Stolzenfels",
     capacity: 32,
     bookedCount: 27,
     personaKey: "families_rhine",
     marketingPackages: [
       {
-        channel: MarketingChannel.SOCIAL_MEDIA,
-        language: MarketingLanguage.DE,
+        channel: "SOCIAL_MEDIA",
+        language: "DE",
         headline: "Familienabenteuer im Schloss",
         teaser:
           "Interaktive Rätsel, Rheinblick und Erinnerungen für Groß & Klein.",
@@ -165,14 +161,13 @@ export const sampleTours: SeedTour[] = [
     longDescription:
       "Wir zeigen dir Koblenz von seiner urbanen Seite: farbenfrohe Murals, Pop-up-Galerien und Lieblingsbars der Guides. Die Tour endet mit einem Signature-Drink in einer Rooftop-Bar – perfekt für Content-Creator:innen und junge Städtereisende.",
     startTime: "2025-01-30T20:00:00+01:00",
-    meetingPoint: "Hauptbahnhof, Ausgang Süd",
     capacity: 40,
     bookedCount: 31,
     personaKey: "young_explorers",
     marketingPackages: [
       {
-        channel: MarketingChannel.SOCIAL_MEDIA,
-        language: MarketingLanguage.EN,
+        channel: "SOCIAL_MEDIA",
+        language: "EN",
         headline: "Koblenz After Dark",
         teaser:
           "Bold murals, rooftop vibes and the city’s freshest night stories.",

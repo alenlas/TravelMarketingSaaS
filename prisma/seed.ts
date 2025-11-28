@@ -24,7 +24,6 @@ async function main() {
         shortDescription: tour.shortDescription,
         longDescription: tour.longDescription,
         startTime: new Date(tour.startTime),
-        meetingPoint: tour.meetingPoint,
         capacity: tour.capacity,
         bookedCount: tour.bookedCount,
         personaKey: tour.personaKey,
@@ -35,7 +34,6 @@ async function main() {
         shortDescription: tour.shortDescription,
         longDescription: tour.longDescription,
         startTime: new Date(tour.startTime),
-        meetingPoint: tour.meetingPoint,
         capacity: tour.capacity,
         bookedCount: tour.bookedCount,
         personaKey: tour.personaKey,
@@ -58,11 +56,11 @@ async function main() {
           data: {
             tourId: createdTour.id,
             channel: pkg.channel,
-            language: pkg.language,
+            languageCode: pkg.language,
             headline: pkg.headline,
             teaser: pkg.teaser,
             longText: pkg.longText,
-            socialCaptions: pkg.socialCaptions,
+            socialCaptions: JSON.stringify(pkg.socialCaptions),
             imageUrl: pkg.imageUrl,
           },
         });
@@ -75,7 +73,7 @@ async function main() {
           data: {
             tourId: createdTour.id,
             role: message.role,
-            content: message.content,
+            message: message.message,
           },
         });
       }

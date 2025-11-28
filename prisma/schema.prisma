@@ -13,77 +13,68 @@ datasource db {
 }
 
 model Tour {
-  id               String              @id @default(cuid())
-  slug             String              @unique
+  id               BigInt   @id @default(autoincrement()) @db.BigInt
+  slug             String   @unique
   title            String
-  shortDescription String
-  longDescription  String
-  startTime        DateTime
-  meetingPoint     String?
-  capacity         Int
-  bookedCount      Int
-  personaKey       String
-  createdAt        DateTime            @default(now())
-  updatedAt        DateTime            @updatedAt
+  shortDescription String?  @map("short_description")
+  longDescription  String?  @map("long_description")
+  startTime        DateTime? @map("start_time") @db.Timestamptz
+  capacity         Int?
+  bookedCount      Int      @default(0) @map("booked_count")
+  personaKey       String?  @map("persona_key")
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
   marketingPackages MarketingPackage[]
   chatMessages      ChatMessage[]
   bookingHistory    BookingHistory[]
+
+  @@map("tour")
 }
 
 model MarketingPackage {
-  id             String             @id @default(cuid())
-  tourId         String
-  channel        MarketingChannel
-  language       MarketingLanguage
-  headline       String
-  teaser         String
-  longText       String
-  socialCaptions Json
-  imageUrl       String?
-  createdAt      DateTime           @default(now())
-  updatedAt      DateTime           @updatedAt
+  id             BigInt   @id @default(autoincrement()) @db.BigInt
+  tourId         BigInt   @map("tour_id")
+  channel        String
+  languageCode   String   @map("language_code")
+  headline       String?
+  teaser         String?
+  longText       String?  @map("long_text")
+  socialCaptions String?  @map("social_captions")
+  imageUrl       String?  @map("image_url")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
-  tour Tour @relation(fields: [tourId], references: [id], onDelete: Cascade)
+  tour Tour @relation(fields: [tourId], references: [id])
 
-  @@unique([tourId, channel, language])
+  @@unique([tourId, channel, languageCode], map: "marketing_package_uniq")
+  @@map("marketing_package")
 }
 
 model ChatMessage {
-  id        String    @id @default(cuid())
-  tourId    String
-  role      ChatRole
-  content   String
-  createdAt DateTime  @default(now())
+  id        BigInt   @id @default(autoincrement()) @db.BigInt
+  tourId    BigInt   @map("tour_id")
+  role      String
+  sender    String?
+  message   String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
 
-  tour Tour @relation(fields: [tourId], references: [id], onDelete: Cascade)
+  tour Tour @relation(fields: [tourId], references: [id])
+
+  @@index([tourId, createdAt], map: "idx_chat_message_tour_created")
+  @@map("chat_message")
 }
 
 model BookingHistory {
-  id          String   @id @default(cuid())
-  tourId      String
-  bookedCount Int
-  recordedAt  DateTime
-  createdAt   DateTime @default(now())
+  id          BigInt   @id @default(autoincrement()) @db.BigInt
+  tourId      BigInt   @map("tour_id")
+  recordedAt  DateTime @map("recorded_at") @db.Date
+  bookedCount Int      @map("booked_count")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
 
-  tour Tour @relation(fields: [tourId], references: [id], onDelete: Cascade)
+  tour Tour @relation(fields: [tourId], references: [id])
 
-  @@unique([tourId, recordedAt])
-  @@index([tourId, recordedAt])
-}
-
-enum MarketingChannel {
-  SOCIAL_MEDIA
-  NEWSLETTER
-  WEBSITE
-}
-
-enum MarketingLanguage {
-  DE
-  EN
-}
-
-enum ChatRole {
-  USER
-  ASSISTANT
+  @@unique([tourId, recordedAt], map: "booking_history_uniq")
+  @@index([tourId, recordedAt], map: "idx_booking_history_tour_date")
+  @@map("booking_history")
 }

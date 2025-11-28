@@ -1,11 +1,6 @@
-import type {
-  ChatMessage,
-  MarketingChannel,
-  MarketingLanguage,
-  MarketingPackage,
-  Tour,
-} from "@prisma/client";
+import type { ChatMessage, MarketingPackage, Tour } from "@prisma/client";
 import type { PersonaConfig } from "@/data/personas";
+import type { MarketingChannel, MarketingLanguage } from "@/lib/marketing-types";
 
 export type MarketingPackageDTO = {
   id: string;
@@ -20,7 +15,10 @@ export type MarketingPackageDTO = {
   updatedAt: string;
 };
 
-export type ChatMessageDTO = Pick<ChatMessage, "id" | "role" | "content"> & {
+export type ChatMessageDTO = {
+  id: string;
+  role: string;
+  content: string;
   createdAt: string;
 };
 
@@ -32,17 +30,27 @@ export type TourWithRelations = Tour & {
 export function toMarketingPackageDTO(
   pkg: MarketingPackage,
 ): MarketingPackageDTO {
+  let captions: string[] = [];
+  if (typeof pkg.socialCaptions === "string") {
+    try {
+      const parsed = JSON.parse(pkg.socialCaptions);
+      if (Array.isArray(parsed)) {
+        captions = parsed.filter((item): item is string => typeof item === "string");
+      }
+    } catch {
+      captions = [];
+    }
+  }
+
   return {
-    id: pkg.id,
-    tourId: pkg.tourId,
-    channel: pkg.channel,
-    language: pkg.language,
+    id: pkg.id.toString(),
+    tourId: pkg.tourId.toString(),
+    channel: pkg.channel as MarketingChannel,
+    language: pkg.languageCode as MarketingLanguage,
     headline: pkg.headline,
     teaser: pkg.teaser,
     longText: pkg.longText,
-    socialCaptions: Array.isArray(pkg.socialCaptions)
-      ? (pkg.socialCaptions as string[])
-      : [],
+    socialCaptions: captions,
     imageUrl: pkg.imageUrl ?? undefined,
     updatedAt: pkg.updatedAt.toISOString(),
   };
@@ -50,7 +58,7 @@ export function toMarketingPackageDTO(
 
 export function toChatMessageDTO(message: ChatMessage): ChatMessageDTO {
   return {
-    id: message.id,
+    id: message.id.toString(),
     role: message.role,
     content: message.content,
     createdAt: message.createdAt.toISOString(),
