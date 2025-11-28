@@ -15,6 +15,11 @@ export type SeedChatMessage = {
   content: string;
 };
 
+export type SeedBookingPoint = {
+  recordedAt: string;
+  bookedCount: number;
+};
+
 export type SeedTour = {
   slug: string;
   title: string;
@@ -27,6 +32,7 @@ export type SeedTour = {
   personaKey: string;
   marketingPackages?: SeedMarketingPackage[];
   chatMessages?: SeedChatMessage[];
+  bookingHistory?: SeedBookingPoint[];
 };
 
 export const sampleTours: SeedTour[] = [
@@ -72,6 +78,12 @@ export const sampleTours: SeedTour[] = [
           "Ich habe den Abschnitt zur Aussicht ergänzt und stärker emotionalisiert.",
       },
     ],
+    bookingHistory: [
+      { recordedAt: "2025-01-05", bookedCount: 4 },
+      { recordedAt: "2025-01-08", bookedCount: 6 },
+      { recordedAt: "2025-01-12", bookedCount: 8 },
+      { recordedAt: "2025-01-16", bookedCount: 9 },
+    ],
   },
   {
     slug: "wein-und-genuss",
@@ -101,6 +113,12 @@ export const sampleTours: SeedTour[] = [
         imageUrl:
           "https://images.unsplash.com/photo-1497534446932-c925b458314e?auto=format&fit=crop&w=1200&q=80",
       },
+    ],
+    bookingHistory: [
+      { recordedAt: "2025-01-05", bookedCount: 12 },
+      { recordedAt: "2025-01-10", bookedCount: 17 },
+      { recordedAt: "2025-01-15", bookedCount: 20 },
+      { recordedAt: "2025-01-20", bookedCount: 22 },
     ],
   },
   {
@@ -132,6 +150,12 @@ export const sampleTours: SeedTour[] = [
           "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80",
       },
     ],
+    bookingHistory: [
+      { recordedAt: "2025-01-08", bookedCount: 15 },
+      { recordedAt: "2025-01-12", bookedCount: 18 },
+      { recordedAt: "2025-01-16", bookedCount: 24 },
+      { recordedAt: "2025-01-20", bookedCount: 27 },
+    ],
   },
   {
     slug: "streetart-night",
@@ -161,6 +185,12 @@ export const sampleTours: SeedTour[] = [
         imageUrl:
           "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1200&q=80",
       },
+    ],
+    bookingHistory: [
+      { recordedAt: "2025-01-05", bookedCount: 18 },
+      { recordedAt: "2025-01-10", bookedCount: 22 },
+      { recordedAt: "2025-01-15", bookedCount: 27 },
+      { recordedAt: "2025-01-22", bookedCount: 31 },
     ],
   },
 ];

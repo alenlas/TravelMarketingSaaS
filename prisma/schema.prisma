@@ -28,6 +28,7 @@ model Tour {
 
   marketingPackages MarketingPackage[]
   chatMessages      ChatMessage[]
+  bookingHistory    BookingHistory[]
 }
 
 model MarketingPackage {
@@ -56,6 +57,19 @@ model ChatMessage {
   createdAt DateTime  @default(now())
 
   tour Tour @relation(fields: [tourId], references: [id], onDelete: Cascade)
+}
+
+model BookingHistory {
+  id          String   @id @default(cuid())
+  tourId      String
+  bookedCount Int
+  recordedAt  DateTime
+  createdAt   DateTime @default(now())
+
+  tour Tour @relation(fields: [tourId], references: [id], onDelete: Cascade)
+
+  @@unique([tourId, recordedAt])
+  @@index([tourId, recordedAt])
 }
 
 enum MarketingChannel {

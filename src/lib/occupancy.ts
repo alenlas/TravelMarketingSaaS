@@ -75,3 +75,10 @@ export function getOccupancyInfo(capacity: number, bookedCount: number) {
   } satisfies OccupancyInfo;
 }
 
+export function getCoarsePercent(capacity: number, bookedCount: number) {
+  const safeCapacity = Math.max(capacity, 1);
+  const ratio = Math.min(Math.max(bookedCount / safeCapacity, 0), 1);
+  const percent = Math.round((ratio * 100) / 20) * 20;
+  return Math.min(100, Math.max(0, percent));
+}
+

@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "AI Marketing Dashboard – Koblenz Tourismus",
   description:
-    "Interaktive Marketing-Steuerzentrale für das Tourismus-Team Koblenz mit Datenschutz-freundlicher Auslastungsübersicht.",
+    "Interactive marketing control center for the Koblenz tourism team with a privacy-friendly occupancy overview.",
 };
 
 export default function RootLayout({

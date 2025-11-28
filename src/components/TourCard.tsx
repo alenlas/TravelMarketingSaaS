@@ -38,7 +38,7 @@ export function TourCard({ tour }: Props) {
 
       <div className="mt-6 flex flex-wrap gap-3">
         <Link
-          href={`/tours/${tour.slug}`}
+          href={`/tour/${tour.id}`}
           className="inline-flex flex-1 items-center justify-center rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 md:flex-none"
         >
           Details

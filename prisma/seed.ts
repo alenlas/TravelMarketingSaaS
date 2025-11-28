@@ -48,6 +48,9 @@ async function main() {
     await prisma.chatMessage.deleteMany({
       where: { tourId: createdTour.id },
     });
+    await prisma.bookingHistory.deleteMany({
+      where: { tourId: createdTour.id },
+    });
 
     if (tour.marketingPackages?.length) {
       for (const pkg of tour.marketingPackages) {
@@ -76,6 +79,16 @@ async function main() {
           },
         });
       }
+    }
+
+    if (tour.bookingHistory?.length) {
+      await prisma.bookingHistory.createMany({
+        data: tour.bookingHistory.map((point) => ({
+          tourId: createdTour.id,
+          bookedCount: point.bookedCount,
+          recordedAt: new Date(point.recordedAt),
+        })),
+      });
     }
   }
 }
