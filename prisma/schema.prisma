@@ -1,0 +1,75 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Tour {
+  id               String              @id @default(cuid())
+  slug             String              @unique
+  title            String
+  shortDescription String
+  longDescription  String
+  startTime        DateTime
+  meetingPoint     String?
+  capacity         Int
+  bookedCount      Int
+  personaKey       String
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  marketingPackages MarketingPackage[]
+  chatMessages      ChatMessage[]
+}
+
+model MarketingPackage {
+  id             String             @id @default(cuid())
+  tourId         String
+  channel        MarketingChannel
+  language       MarketingLanguage
+  headline       String
+  teaser         String
+  longText       String
+  socialCaptions Json
+  imageUrl       String?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+
+  tour Tour @relation(fields: [tourId], references: [id], onDelete: Cascade)
+
+  @@unique([tourId, channel, language])
+}
+
+model ChatMessage {
+  id        String    @id @default(cuid())
+  tourId    String
+  role      ChatRole
+  content   String
+  createdAt DateTime  @default(now())
+
+  tour Tour @relation(fields: [tourId], references: [id], onDelete: Cascade)
+}
+
+enum MarketingChannel {
+  SOCIAL_MEDIA
+  NEWSLETTER
+  WEBSITE
+}
+
+enum MarketingLanguage {
+  DE
+  EN
+}
+
+enum ChatRole {
+  USER
+  ASSISTANT
+}

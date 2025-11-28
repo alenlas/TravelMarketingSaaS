@@ -1,49 +1,36 @@
-# 🤖 AI-Supported Dynamic Marketing Platform for Koblenz Tourism
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-### 💡 Project Vision & Goal
+## Getting Started
 
-This project aims to develop a **web-based AI tool** that empowers the Koblenz Tourism marketing team to react instantly and intelligently to the current booking status of city tours.
+First, run the development server:
 
-By providing real-time data visualization and automatic content generation, we ensure **faster reaction times, higher event occupancy**, and more **consistent, data-driven marketing.**
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
----
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-### ✨ Core Features
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-The platform is built around the following central functionalities:
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-* **Dynamic Dashboard:** Displays all guided tours with essential status information.
-* **R/Y/G Status Indicator:**
-    * **🔴 Red:** Underbooked, requires immediate marketing action.
-    * **🟡 Yellow:** Moderate booking, requires close monitoring.
-    * **🟢 Green:** Well-booked, no action needed.
-* **Privacy-Friendly Occupancy:** A subtle visualization (e.g., blurred bar) to indicate current booking levels without exposing sensitive numbers.
-* **AI-Driven Content Generation:**
-    * **Persona Determination:** Automatically assigns the correct customer persona (e.g., "Age 30-65, Cultural Interest") to each tour.
-    * **Targeted Assets:** Automatically generates persona-optimized marketing **images** and **content suggestions** (for social media, newsletters, website).
-* **Manual Refinement:** Marketing staff can use a chat interface to request real-time modifications (e.g., "Make image brighter," "Target younger audience," "Rewrite text more emotionally").
-* **Image Regeneration:** A one-click button to quickly generate a new visual variation based on current or refined prompts.
+## Learn More
 
----
+To learn more about Next.js, take a look at the following resources:
 
-### 🎯 Alignment with Official Project Goals
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-This prototype directly addresses the core requirements of the project brief:
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-| Project Goal | Platform Feature |
-| :--- | :--- |
-| **Monitoring & Data Analysis** | Dynamic dashboard with R/Y/G status indicators. |
-| **Automated Response** | Auto-generated marketing visuals and text suggestions. |
-| **Target-Group Communication** | Predefined and automatically selected customer personas per tour. |
-| **Learning System** | AI image/text generation that improves and refines output based on usage and feedback. |
+## Deploy on Vercel
 
----
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-### 🚀 Intended Outcomes
-
-Successful development of this platform is expected to lead to:
-
-1.  **Increased Occupancy:** Significantly higher booking rates for historically underbooked tours.
-2.  **Marketing Efficiency:** Faster, automated content creation and deployment.
-3.  **Data-Driven Strategy:** A move toward consistent, measurable marketing decisions.
-4.  **Scalable Prototype:** A working application that Koblenz Tourism can test live and later expand
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
